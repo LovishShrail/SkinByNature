@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F8F5EF;
+    color: #2D2D2D;
+    font-family: Inter, Outfit, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3,h4,h5,h6{
+    font-family: "Cormorant Garamond","Playfair Display",Georgia,serif;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+}
+
+@layer components {
+
+  .glass-nav{
+    background: rgba(248,245,239,0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(31,58,36,0.05);
+
+    @apply sticky top-0 z-40 transition-all duration-300;
+  }
+
+  .glass-card{
+    @apply bg-white rounded-2xl transition-all duration-300;
+
+    border:1px solid rgba(31,58,36,0.05);
+    box-shadow:0 8px 30px rgba(0,0,0,0.04);
+  }
+
+  .glass-card:hover{
+    box-shadow:0 12px 40px rgba(0,0,0,0.08);
+  }
+
+  .btn-gold{
+
+    background:#C8A96B;
+    color:white;
+
+    @apply font-medium py-3 px-6 rounded-full
+    transition-all duration-300
+    shadow-md hover:shadow-lg
+    active:scale-95
+    cursor-pointer
+    text-center
+    text-sm
+    tracking-wider
+    uppercase;
+  }
+
+  .btn-green{
+
+    background:#1F3A24;
+    color:#F8F5EF;
+
+    @apply font-medium py-3 px-6 rounded-full
+    transition-all duration-300
+    shadow-md hover:shadow-lg
+    active:scale-95
+    cursor-pointer
+    text-center
+    text-sm
+    tracking-wider
+    uppercase;
+  }
+
+  .btn-outline{
+
+    border:1px solid #1F3A24;
+    color:#1F3A24;
+
+    @apply font-medium py-3 px-6
+    rounded-full
+    transition-all duration-300
+    active:scale-95
+    cursor-pointer
+    text-center
+    text-sm
+    tracking-wider
+    uppercase;
+  }
+
+  .input-field{
+
+    background:white;
+    color:#2D2D2D;
+
+    border:1px solid rgba(31,58,36,0.1);
+
+    @apply w-full rounded-xl py-3 px-4
+    transition-all duration-300
+    text-sm;
+  }
+
+}
+
+::-webkit-scrollbar{
+ width:6px;
+}
+
+::-webkit-scrollbar-track{
+ background:#F8F5EF;
+}
+
+::-webkit-scrollbar-thumb{
+ background:rgba(31,58,36,0.2);
+ border-radius:999px;
+}
