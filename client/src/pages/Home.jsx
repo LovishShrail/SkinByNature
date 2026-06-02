@@ -4,7 +4,7 @@ import { ArrowRight, Star, ChevronDown, Sparkles, Shield, HeartHandshake, Leaf }
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 // Animated Separator with Golden Leaf Motif
 const BotanicalSeparator = () => (

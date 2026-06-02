@@ -18,6 +18,8 @@ const InstagramIcon = ({ className }) => (
   </svg>
 );
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 export default function Footer({ addToast }) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
@@ -28,7 +30,7 @@ export default function Footer({ addToast }) {
 
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/api/auth/subscribe', {
+      const response = await fetch(`${API_URL}/auth/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
