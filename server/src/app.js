@@ -26,6 +26,7 @@ const __dirname = path.dirname(__filename);
 connectDB();
 
 const app = express();
+app.set('trust proxy', 1);
 
 // 1. Security Headers
 app.use(helmet({
@@ -36,7 +37,7 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "https://images.unsplash.com", "https://res.cloudinary.com"],
-      connectSrc: ["'self'", "https://api.razorpay.com"],
+      connectSrc: ["'self'", "https://api.razorpay.com","https://skinbynature.onrender.com"],
       frameSrc: ["'self'", "https://api.razorpay.com"],
     },
   },
@@ -44,7 +45,7 @@ app.use(helmet({
 
 // 2. Cross-Origin Resource Sharing (CORS)
 const corsOptions = {
-  origin: ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://skinbynature.vercel.app','https://skin-by-nature.vercel.app/'],
+  origin: ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://skinbynature.vercel.app','https://skin-by-nature.vercel.app'],
   credentials: true,
   optionsSuccessStatus: 200
 };
