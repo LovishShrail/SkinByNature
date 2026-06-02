@@ -1,0 +1,60 @@
+services:
+  # Backend API Service
+  - type: web
+    name: skin-by-nature-api
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        scope: project
+        sync: false
+      - key: JWT_SECRET
+        scope: project
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        scope: project
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        scope: project
+        sync: false
+    routes:
+      - type: http
+        path: /api
+    healthCheckPath: /api/health
+    headers:
+      - http_path: /api
+        name: X-Frame-Options
+        value: DENY
+
+  # Frontend Web Service
+  - type: web
+    name: skin-by-nature-web
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: cd client && npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+    routes:
+      - type: http
+        path: /
+    healthCheckPath: /
+    customDomains:
+      - skinbynature.onrender.com
+
+  # Static Site for Frontend (Alternative lightweight option)
+  # Uncomment to use instead of web service above
+  # - type: static_site
+  #   name: skin-by-nature-static
+  #   buildCommand: cd client && npm install && npm run build
+  #   staticPublishPath: ./client/dist
+  #   pullRequestPreviewsEnabled: true
