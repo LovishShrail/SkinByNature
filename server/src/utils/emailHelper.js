@@ -2,6 +2,9 @@ import nodemailer from 'nodemailer';
 
 let transporter = null;
 
+const BACKEND_URL = process.env.BACKEND_URL || 'https://skinbynature.onrender.com';
+const FRONTEND_URL = process.env.FRONTEND_URL || 'https://skin-by-nature.vercel.app';
+
 // Initialize Transporter with SMTP fallback or dynamic Ethereal Test accounts
 const initTransporter = async () => {
   if (transporter) return transporter;
@@ -92,7 +95,7 @@ const wrapEmailTemplate = (titleHeader, mainContentHtml, unsubscribeUrl = '') =>
 
 // 1. Send Welcome Email when a customer joins the newsletter
 export const sendWelcomeEmail = async (email) => {
-  const unsubscribeUrl = `http://localhost:5000/api/auth/unsubscribe?email=${encodeURIComponent(email)}`;
+  const unsubscribeUrl = `${BACKEND_URL}/api/auth/unsubscribe?email=${encodeURIComponent(email)}`;
   
   const titleHeader = "Welcome to the Glow Club";
   const mainContentHtml = `
@@ -108,7 +111,7 @@ export const sendWelcomeEmail = async (email) => {
     </ul>
     <p>Stay tuned for our upcoming batch cures. Your skin will thank you.</p>
     <div style="text-align: center; margin: 30px 0 15px 0;">
-      <a href="http://localhost:5173/shop" style="background-color: #1F3A24; color: #F8F5EF; font-family: Georgia, serif; font-size: 12px; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 50px; display: inline-block; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #1F3A24;">Explore Our Shop</a>
+      <a href="${FRONTEND_URL}/shop" style="background-color: #1F3A24; color: #F8F5EF; font-family: Georgia, serif; font-size: 12px; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 50px; display: inline-block; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #1F3A24;">Explore Our Shop</a>
     </div>
   `;
 
@@ -155,7 +158,7 @@ export const sendNewProductAnnouncement = async (product, subscriberEmails) => {
 
   // We loop and send to each subscriber to maintain unique unsubscribe links
   for (const email of subscriberEmails) {
-    const unsubscribeUrl = `http://localhost:5000/api/auth/unsubscribe?email=${encodeURIComponent(email)}`;
+    const unsubscribeUrl = `${BACKEND_URL}/api/auth/unsubscribe?email=${encodeURIComponent(email)}`;
     
     const titleHeader = `Announcing: ${productName}`;
     const mainContentHtml = `
@@ -180,7 +183,7 @@ export const sendNewProductAnnouncement = async (product, subscriberEmails) => {
       <p>This fresh batch has finished its curing cycle and is ready for packaging. Since we cure our items in small batches, stock is highly limited.</p>
       
       <div style="text-align: center; margin: 30px 0 15px 0;">
-        <a href="http://localhost:5173/shop?category=${productCategory}" style="background-color: #1F3A24; color: #F8F5EF; font-family: Georgia, serif; font-size: 12px; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 50px; display: inline-block; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #1F3A24;">Claim Yours Fresh From the Cure</a>
+        <a href="${FRONTEND_URL}/shop?category=${productCategory}" style="background-color: #1F3A24; color: #F8F5EF; font-family: Georgia, serif; font-size: 12px; font-weight: bold; text-decoration: none; padding: 12px 28px; border-radius: 50px; display: inline-block; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #1F3A24;">Claim Yours Fresh From the Cure</a>
       </div>
     `;
 
@@ -308,7 +311,7 @@ export const sendOrderConfirmationEmail = async (order) => {
       `;
     }
 
-    const trackUrl = `http://localhost:5173/track-order?orderId=${order._id}`;
+    const trackUrl = `${FRONTEND_URL}/track-order?orderId=${order._id}`;
     const mainContentHtml = `
       <p>Dear ${name},</p>
       <p>Thank you for shopping with <strong>Skin by Nature</strong>! We have received your order, and our formulation experts are currently prepping your fresh dewy skincare batches for dispatch.</p>
@@ -373,7 +376,7 @@ export const sendOrderShippedEmail = async (order) => {
     if (!email) return;
 
     const titleHeader = "Your Skincare Batch has Been Dispatched! 🚚";
-    const trackUrl = `http://localhost:5173/track-order?orderId=${order._id}`;
+    const trackUrl = `${FRONTEND_URL}/track-order?orderId=${order._id}`;
     
     const mainContentHtml = `
       <p>Dear ${name},</p>
@@ -437,7 +440,7 @@ export const sendOrderDeliveredEmail = async (order) => {
     if (!email) return;
 
     const titleHeader = "Your Dewy Care Batch has Arrived! 🌿🚿";
-    const shopUrl = `http://localhost:5173/shop`;
+    const shopUrl = `${FRONTEND_URL}/shop`;
     
     const mainContentHtml = `
       <p>Dear ${name},</p>

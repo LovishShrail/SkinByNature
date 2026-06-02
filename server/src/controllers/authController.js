@@ -363,7 +363,7 @@ export const unsubscribeNewsletter = async (req, res, next) => {
           <div class="icon">🌱</div>
           <h2 class="heading">Subscription Cancelled</h2>
           <p class="text">You have been successfully removed from the Glow Club newsletter list. We are sorry to see you go! You can resubscribe at any time from our website footer.</p>
-          <a href="http://localhost:5173" class="btn">Return to Shop</a>
+          <a href="${process.env.FRONTEND_URL || 'https://skin-by-nature.vercel.app'}" class="btn">Return to Shop</a>
         </div>
       </body>
       </html>
