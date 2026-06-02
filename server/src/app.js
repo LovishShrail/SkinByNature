@@ -44,7 +44,7 @@ app.use(helmet({
 
 // 2. Cross-Origin Resource Sharing (CORS)
 const corsOptions = {
-  origin: ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://skinbynature.vercel.app'],
+  origin: ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://skinbynature.vercel.app','https://skin-by-nature.vercel.app/'],
   credentials: true,
   optionsSuccessStatus: 200
 };
