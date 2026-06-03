@@ -39,7 +39,7 @@ export default function Navbar({ onSearchOpen, onCartOpen }) {
             <Link to="/shop" className="hover:text-brand-gold transition-colors duration-300">Shop All</Link>
             <Link to="/shop?category=soaps" className="hover:text-brand-gold transition-colors duration-300">Soaps</Link>
             <Link to="/shop?category=serums" className="hover:text-brand-gold transition-colors duration-300">Serums</Link>
-            <Link to="/shop?category=lip-care" className="hover:text-brand-gold transition-colors duration-300">Lip Balm</Link>
+            <Link to="/shop?category=lip-care" className="hover:text-brand-gold transition-colors duration-300">Lip Balms</Link>
           </div>
 
           {/* Logo - Centered */}

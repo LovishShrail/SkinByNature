@@ -379,7 +379,10 @@ export default function Home({ onQuickView, addToast }) {
               Skin by Nature creates handmade skincare focused on gentle care & glowing skin.
             </h2>
             <p className="text-xs md:text-sm text-brand-dark/75 font-light leading-relaxed">
-              We started as an Instagram organic batch seller, mixing fresh goats milk, wild turmeric, gram flour, and apricot kernels for close friends. The immediate glowing results spread organically from DM to DM.
+              Our journey began out of a simple, personal search for skin care that didn't rely on harsh synthetic chemicals. 
+              Frustrated by commercial soaps loaded with artificial toxins, we set out to create a truly clean alternative—handcrafting small, 
+              pure batches using wild turmeric, gram flour, and apricot kernels for ourselves and close friends. The immediate glowing results spoke for themselves, 
+              and word quickly spread organically from DM to DM.
             </p>
             <p className="text-xs md:text-sm text-brand-dark/75 font-light leading-relaxed">
               Today, our promise remains unchanged: every bar of soap is hand-milled, every serum bottle is handfilled in small batches, preserving cellular nutrients and delivering natural botanical pampering.
