@@ -623,15 +623,15 @@ export default function AdminDashboard({ addToast }) {
                         <div className="space-y-2.5 text-xs">
                           
                           {/* Customer info */}
-                          <div className="space-y-0.5">
+                          <div className="space-y-1">
                             <span className="block font-semibold text-brand-green">
                               {ord.user ? ord.user.name : ord.guestDetails?.name || 'Guest'}
                             </span>
                             <span className="block text-[10px] text-brand-dark/60 font-light font-sans">
                               {ord.user ? ord.user.email : ord.guestDetails?.email || 'N/A'} • {ord.user ? ord.user.phone : ord.guestDetails?.phone || 'N/A'}
                             </span>
-                            <span className="block text-[10px] text-brand-dark/50 font-light font-sans truncate">
-                              Address: {ord.shippingAddress?.street}, {ord.shippingAddress?.city}
+                            <span className="block text-[10px] text-brand-dark/50 font-light font-sans whitespace-normal border-t border-brand-green/5 pt-1 mt-1">
+                              📍 {ord.shippingAddress?.street}, {ord.shippingAddress?.city}, {ord.shippingAddress?.state} - {ord.shippingAddress?.pincode}
                             </span>
                           </div>
 
@@ -717,12 +717,18 @@ export default function AdminDashboard({ addToast }) {
 
                               {/* Customer */}
                               <td className="py-4 px-3">
-                                <div className="flex flex-col">
+                                <div className="flex flex-col space-y-0.5 max-w-[220px]">
                                   <span className="font-semibold text-brand-green">
                                     {ord.user ? ord.user.name : ord.guestDetails?.name || 'Guest'}
                                   </span>
-                                  <span className="text-[10px] text-brand-dark/50 font-light font-sans">
+                                  <span className="text-[10px] text-brand-dark/60 font-light font-sans">
                                     {ord.user ? ord.user.email : ord.guestDetails?.email || 'N/A'}
+                                  </span>
+                                  <span className="text-[10px] text-brand-dark/60 font-sans font-medium">
+                                    📞 {ord.user ? ord.user.phone : ord.guestDetails?.phone || 'N/A'}
+                                  </span>
+                                  <span className="text-[10px] text-brand-dark/50 font-sans font-light mt-1 border-t border-brand-green/5 pt-1 block whitespace-normal">
+                                    📍 {ord.shippingAddress?.street}, {ord.shippingAddress?.city}, {ord.shippingAddress?.state} - {ord.shippingAddress?.pincode}
                                   </span>
                                 </div>
                               </td>
