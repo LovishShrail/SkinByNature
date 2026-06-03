@@ -1,6 +1,7 @@
 import Product from '../models/Product.js';
 import Subscriber from '../models/Subscriber.js';
 import { sendNewProductAnnouncement } from '../utils/emailHelper.js';
+import { uploadToCloudinary } from '../utils/cloudinaryHelper.js';
 
 // @desc    Fetch all products with filtering, search, and sorting
 // @route   GET /api/products
@@ -92,11 +93,19 @@ export const createProduct = async (req, res, next) => {
   try {
     const { name, price, description, images, category, stock, benefits, ingredients, usage, featured } = req.body;
 
+    const uploadedImages = [];
+    if (images && images.length > 0) {
+      for (const img of images) {
+        const url = await uploadToCloudinary(img, 'products');
+        uploadedImages.push(url);
+      }
+    }
+
     const product = await Product.create({
       name,
       price,
       description,
-      images: images || ['https://images.unsplash.com/photo-1607006342411-92ac19c32721?auto=format&fit=crop&q=80&w=600'],
+      images: uploadedImages.length > 0 ? uploadedImages : ['https://images.unsplash.com/photo-1607006342411-92ac19c32721?auto=format&fit=crop&q=80&w=600'],
       category,
       stock: stock || 0,
       benefits: benefits || [],
@@ -138,7 +147,16 @@ export const updateProduct = async (req, res, next) => {
       product.name = name || product.name;
       product.price = price !== undefined ? price : product.price;
       product.description = description || product.description;
-      product.images = images || product.images;
+      
+      if (images) {
+        const uploadedImages = [];
+        for (const img of images) {
+          const url = await uploadToCloudinary(img, 'products');
+          uploadedImages.push(url);
+        }
+        product.images = uploadedImages;
+      }
+      
       product.category = category || product.category;
       product.stock = stock !== undefined ? stock : product.stock;
       product.benefits = benefits || product.benefits;

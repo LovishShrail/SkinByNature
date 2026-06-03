@@ -1,4 +1,5 @@
 import InstagramPost from '../models/InstagramPost.js';
+import { uploadToCloudinary } from '../utils/cloudinaryHelper.js';
 
 // @desc    Get all Instagram aesthetic posts
 // @route   GET /api/instagram
@@ -34,8 +35,10 @@ export const createInstagramPost = async (req, res) => {
       });
     }
 
+    const uploadedImage = await uploadToCloudinary(image, 'instagram');
+
     const post = await InstagramPost.create({
-      image,
+      image: uploadedImage,
       link,
       caption,
     });
@@ -69,7 +72,9 @@ export const updateInstagramPost = async (req, res) => {
       });
     }
 
-    post.image = image || post.image;
+    if (image) {
+      post.image = await uploadToCloudinary(image, 'instagram');
+    }
     post.link = link || post.link;
     post.caption = caption || post.caption;
 
