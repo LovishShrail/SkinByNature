@@ -1,4 +1,8 @@
+import dotenv from 'dotenv';
 import { v2 as cloudinary } from 'cloudinary';
+
+// Load environment variables
+dotenv.config();
 
 // Check if credentials are set in environment variables
 const isCloudinaryConfigured = () => {

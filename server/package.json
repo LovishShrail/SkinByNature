@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "seed": "node src/utils/seed.js"
+    "seed": "node src/utils/seed.js",
+    "migrate:media": "node src/utils/migrateToCloudinary.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
