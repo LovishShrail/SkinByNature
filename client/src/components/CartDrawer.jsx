@@ -86,7 +86,7 @@ export default function CartDrawer({ isOpen, onClose, addToast }) {
             {subtotal >= shippingThreshold ? (
               <span className="font-semibold flex items-center gap-1">🎉 You have unlocked <strong>FREE SHIPPING!</strong></span>
             ) : (
-              <span>Add <strong>₹{leftForFreeShipping}</strong> more to unlock <strong>FREE SHIPPING!</strong> (Shipping: ₹49)</span>
+              <span>Add <strong>₹{leftForFreeShipping}</strong> more to unlock <strong>FREE SHIPPING!</strong> (Shipping: ₹79)</span>
             )}
             <div className="w-full bg-white h-1.5 rounded-full mt-2 overflow-hidden border border-brand-green/5">
               <div 
