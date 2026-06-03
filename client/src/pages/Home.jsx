@@ -117,7 +117,7 @@ export default function Home({ onQuickView, addToast }) {
   const faqs = [
     { q: "Are your products 100% organic and natural?", a: "Yes. All our products are crafted by hand using organic extracts, cold-pressed oils, virgin butters, and therapeutic plant essences. We do not use parabens, sulfates, synthetic fragrances, or harsh artificial preservatives." },
     { q: "How long does a batch stay fresh?", a: "Since our formulations are handmade with botanical extracts and minimal mild organic food-grade preservatives, our soaps have a shelf life of 12 months, and our serums/lip balms have a shelf life of 8-10 months. Store in a cool, dry place." },
-    { q: "Do you offer Cash on Delivery (COD)?", a: "Yes, we offer COD across the country for a flat fee of ₹49, which is waived for all order totals above ₹500. We also accept secure online payments via cards and UPI through Razorpay." },
+    { q: "Do you offer Cash on Delivery (COD)?", a: "For now, we accept secure online payments via cards and UPI through Razorpay with free delivery for all orders above ₹700 (and a flat ₹79 delivery fee for orders under ₹700). Cash on Delivery is temporarily disabled." },
     { q: "When will my order ship?", a: "Since all items are handcrafted in fresh micro-batches to ensure potency, orders are processed within 24-48 hours. Shipping takes 3-5 business days depending on your location." },
   ];
 

@@ -87,8 +87,8 @@ export const createOrder = async (req, res, next) => {
     }
 
     // Calculate shipping fee and COD processing charge in backend
-    const shippingFee = (computedTotalPrice >= 500 || computedTotalPrice === 0) ? 0 : 49;
-    const codCharge = (paymentMethod === 'COD' && computedTotalPrice < 500) ? 49 : 0;
+    const shippingFee = (computedTotalPrice >= 700 || computedTotalPrice === 0) ? 0 : 79;
+    const codCharge = (paymentMethod === 'COD' && computedTotalPrice < 700) ? 49 : 0;
 
     const finalTotalPrice = Math.max(0, Math.round(computedTotalPrice - discountAmount + shippingFee + codCharge));
 

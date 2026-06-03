@@ -262,8 +262,8 @@ export const sendOrderConfirmationEmail = async (order) => {
 
       // Calculate subtotal, shipping fee, and COD processing fee
       const computedSubtotal = order.products.reduce((acc, item) => acc + item.price * item.quantity, 0);
-      const shippingFee = (computedSubtotal >= 500 || computedSubtotal === 0) ? 0 : 49;
-      const codCharge = (order.paymentMethod === 'COD' && computedSubtotal < 500) ? 49 : 0;
+      const shippingFee = (computedSubtotal >= 700 || computedSubtotal === 0) ? 0 : 79;
+      const codCharge = (order.paymentMethod === 'COD' && computedSubtotal < 700) ? 49 : 0;
       const discountAmount = order.couponApplied ? order.couponApplied.discountAmount : 0;
 
       productsHtml += `

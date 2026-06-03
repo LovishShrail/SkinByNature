@@ -89,7 +89,7 @@ export default function Checkout({ addToast }) {
 
   const subtotal = getCartSubtotal();
   const discount = getDiscountAmount();
-  const shippingFee = subtotal >= 500 || subtotal === 0 ? 0 : 49;
+  const shippingFee = subtotal >= 700 || subtotal === 0 ? 0 : 79;
   const grandTotal = getCartTotal();
 
   const handleInputChange = (e) => {
@@ -403,12 +403,12 @@ export default function Checkout({ addToast }) {
             <div className="flex justify-between border-t border-brand-green/5 pt-3.5">
               <span>Delivery Charges</span>
               <span className="font-medium text-brand-green font-serif">
-                {completedOrder.products.reduce((sum, item) => sum + item.price * item.quantity, 0) >= 500 ? 'FREE' : '₹49'}
+                {completedOrder.products.reduce((sum, item) => sum + item.price * item.quantity, 0) >= 700 ? 'FREE' : '₹79'}
               </span>
             </div>
 
             {/* COD Processing Charge */}
-            {completedOrder.paymentMethod === 'COD' && completedOrder.products.reduce((sum, item) => sum + item.price * item.quantity, 0) < 500 && (
+            {completedOrder.paymentMethod === 'COD' && completedOrder.products.reduce((sum, item) => sum + item.price * item.quantity, 0) < 700 && (
               <div className="flex justify-between text-brand-gold">
                 <span>COD Processing Charge</span>
                 <span>₹49</span>
@@ -579,7 +579,7 @@ export default function Checkout({ addToast }) {
               <h2 className="font-serif text-base font-semibold tracking-wider">Payment Method</h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4">
               
               {/* Razorpay Option */}
               <button
@@ -602,7 +602,7 @@ export default function Checkout({ addToast }) {
                 </div>
               </button>
 
-              {/* Cash on Delivery (COD) */}
+              {/* Cash on Delivery (COD) - Temporarily disabled per client request
               <button
                 type="button"
                 onClick={() => setPaymentMethod('COD')}
@@ -622,6 +622,7 @@ export default function Checkout({ addToast }) {
                   {paymentMethod === 'COD' && <div className="w-2 h-2 rounded-full bg-brand-green" />}
                 </div>
               </button>
+              */}
 
             </div>
           </div>
@@ -706,7 +707,7 @@ export default function Checkout({ addToast }) {
                 </span>
               </div>
 
-              {paymentMethod === 'COD' && subtotal < 500 && (
+              {paymentMethod === 'COD' && subtotal < 700 && (
                 <div className="flex justify-between text-brand-gold">
                   <span>COD Processing Charge</span>
                   <span>₹49</span>
@@ -716,7 +717,7 @@ export default function Checkout({ addToast }) {
               <div className="flex justify-between text-sm text-brand-green font-bold border-t border-brand-green/5 pt-3">
                 <span>Grand Total</span>
                 <span className="font-serif text-lg">
-                  ₹{grandTotal + (paymentMethod === 'COD' && subtotal < 500 ? 49 : 0)}
+                  ₹{grandTotal + (paymentMethod === 'COD' && subtotal < 700 ? 49 : 0)}
                 </span>
               </div>
             </div>

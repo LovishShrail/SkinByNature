@@ -22,8 +22,8 @@ export default function Cart({ addToast }) {
 
   const subtotal = getCartSubtotal();
   const discount = getDiscountAmount();
-  const shippingThreshold = 500;
-  const shippingFee = subtotal >= shippingThreshold || subtotal === 0 ? 0 : 49;
+  const shippingThreshold = 700;
+  const shippingFee = subtotal >= shippingThreshold || subtotal === 0 ? 0 : 79;
   const finalTotal = getCartTotal();
 
   const handleApplyPromo = async (e) => {

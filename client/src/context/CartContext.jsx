@@ -124,8 +124,8 @@ export const CartProvider = ({ children }) => {
   const getCartTotal = () => {
     const subtotal = getCartSubtotal();
     const discount = getDiscountAmount();
-    // Add simple premium delivery charge if subtotal under ₹500
-    const shipping = subtotal >= 500 || subtotal === 0 ? 0 : 49;
+    // Add simple premium delivery charge if subtotal under ₹700
+    const shipping = subtotal >= 700 || subtotal === 0 ? 0 : 79;
     return Math.max(0, subtotal - discount + shipping);
   };
 
