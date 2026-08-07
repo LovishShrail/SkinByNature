@@ -66,11 +66,11 @@ Ensure you have **Node.js** (v18+) and **MongoDB** installed and running on your
 Inside the `/server` folder, a default `.env` has been created with local configurations:
 ```env
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/skin_by_nature
-JWT_SECRET=skin_by_nature_luxury_secret_2026
-NODE_ENV=development
-RAZORPAY_KEY_ID=rzp_test_mockkey123
-RAZORPAY_KEY_SECRET=mocksecret456
+MONGODB_URI=mongodb:
+JWT_SECRET=
+NODE_ENV=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
 ```
 
 ### 3. Install & Seed Backend Database
